@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor Visitor as Website Visitor
+    participant DOM as Browser DOM (index.html)
+    participant I18n as I18nController (i18n.js)
+    participant Storage as Browser localStorage
+    participant Dict as TranslationDictionary (translations.js)
+
+    Visitor->>DOM: Opens personal website (HTTPS)
+    DOM->>I18n: DOMContentLoaded -> initI18n()
+    I18n->>Storage: getItem("ys_portfolio_lang")
+    alt Saved language exists
+        Storage-->>I18n: Returns "kk", "ru", or "en"
+    else First-time visitor
+        I18n->>I18n: Defaults to "en"
+    end
+    I18n->>Dict: getTranslations(lang)
+    Dict-->>I18n: Returns localized key-value map
+    I18n->>DOM: Updates [data-i18n], [data-i18n-aria], document.title, html[lang]
+    DOM-->>Visitor: Renders localized page
+
+    Visitor->>DOM: Clicks "KZ" language button
+    DOM->>I18n: switchLanguage("kk")
+    I18n->>Storage: setItem("ys_portfolio_lang", "kk")
+    I18n->>Dict: getTranslations("kk")
+    Dict-->>I18n: Returns Kazakh strings
+    I18n->>DOM: Re-renders text nodes & sets html[lang="kk"]
+    DOM-->>Visitor: Displays complete Kazakh interface

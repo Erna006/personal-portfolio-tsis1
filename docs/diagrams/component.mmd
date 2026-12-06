@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph Client["Client Web Browser (Desktop & Mobile)"]
+        Index["index.html<br/>(Semantic HTML5 + UTF-8 + data-i18n)"]
+        Styles["Tailwind CSS (CDN) + custom.css<br/>(Responsive Layout & Typography)"]
+        MainJS["main.js<br/>(Mobile Menu, Escape Key Handler)"]
+        I18nJS["i18n.js<br/>(Language Switcher & DOM Updater)"]
+        Locales["translations.js<br/>(Structured KZ, RU, EN Content)"]
+        LocalStore[("localStorage<br/>(Persists Selected Language)")]
+    end
+
+    subgraph Infrastructure["Hosting & External Services"]
+        InfinityFree["InfinityFree Hosting<br/>(Apache Static Server + SSL HTTPS)"]
+        GitHub["GitHub (github.com/Erna006)<br/>(Source Repositories)"]
+    end
+
+    InfinityFree -->|Serves static files over HTTPS| Index
+    InfinityFree -->|Serves scripts & locales| MainJS
+    Index --> Styles
+    Index --> MainJS
+    Index --> I18nJS
+    I18nJS -->|Reads dictionary| Locales
+    I18nJS <-->|Reads/Writes lang| LocalStore
+    Index -->|External safe links| GitHub
