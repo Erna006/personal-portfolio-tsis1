@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Yernazar Sarsemkhan — Information Systems student at KBTU (SITE), Machine Learning and Software Engineering." />
+  <title data-i18n="meta.title">Yernazar Sarsemkhan — Information Systems &amp; ML Portfolio</title>
+
+  <!-- Google Fonts: Inter (Full Cyrillic & Kazakh Extended Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- Skip to main content link for keyboard accessibility -->
+  <a href="#main-content" data-i18n="nav.skip" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-brand-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-md">
+    Skip to content
+  </a>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Monogram -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-600 rounded-md">
+        <span class="w-9 h-9 rounded-lg bg-slate-900 text-white font-mono font-semibold text-sm flex items-center justify-center group-hover:bg-brand-600 transition-colors">
+          YS
+        </span>
+        <span class="font-semibold text-slate-900 tracking-tight hidden sm:inline" data-i18n="nav.brand">
+          Yernazar Sarsemkhan
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#education" class="hover:text-brand-600 transition-colors" data-i18n="nav.education">Education</a>
+        <a href="#coursework" class="hover:text-brand-600 transition-colors" data-i18n="nav.coursework">Coursework</a>
+        <a href="#projects" class="hover:text-brand-600 transition-colors" data-i18n="nav.projects">Projects</a>
+        <a href="#activities" class="hover:text-brand-600 transition-colors" data-i18n="nav.activities">Activities</a>
+        <a href="#plans" class="hover:text-brand-600 transition-colors" data-i18n="nav.plans">Future Plans</a>
+        <a href="#contact" class="hover:text-brand-600 transition-colors" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Language Switcher + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <div role="group" aria-label="Language Switcher" class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+          <button type="button" data-lang-btn="kk" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-slate-600 hover:text-slate-900">
+            KZ
+          </button>
+          <button type="button" data-lang-btn="ru" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-slate-600 hover:text-slate-900">
+            RU
+          </button>
+          <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-white text-slate-900 shadow-sm">
+            EN
+          </button>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-600">
+          <span class="sr-only" data-i18n="nav.menuToggle">Toggle menu</span>
+          <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#education" class="mobile-link block py-1.5 hover:text-brand-600" data-i18n="nav.education">Education</a>
+      <a href="#coursework" class="mobile-link block py-1.5 hover:text-brand-600" data-i18n="nav.coursework">Coursework</a>
+      <a href="#projects" class="mobile-link block py-1.5 hover:text-brand-600" data-i18n="nav.projects">Projects</a>
+      <a href="#activities" class="mobile-link block py-1.5 hover:text-brand-600" data-i18n="nav.activities">Activities</a>
+      <a href="#plans" class="mobile-link block py-1.5 hover:text-brand-600" data-i18n="nav.plans">Future Plans</a>
+      <a href="#contact" class="mobile-link block py-1.5 hover:text-brand-600" data-i18n="nav.contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 divide-y divide-slate-200">
+
+    <!-- Section 1: Hero -->
+    <section id="hero" class="py-14 sm:py-20 flex flex-col sm:flex-row items-start sm:items-center gap-8">
+      <!-- Custom Geometric SVG Monogram (No personal photos per privacy design) -->
+      <div class="shrink-0">
+        <svg class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl shadow-sm border border-slate-200" viewBox="0 0 120 120" role="img" data-i18n-aria="hero.monogramAlt" aria-label="Geometric monogram YS for Yernazar Sarsemkhan">
+          <rect width="120" height="120" rx="20" fill="#0f172a" />
+          <circle cx="96" cy="24" r="28" fill="#2563eb" fill-opacity="0.22" />
+          <path d="M16 104 L104 16" stroke="#334155" stroke-width="1.5" />
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-weight="600" font-size="38">YS</text>
+        </svg>
+      </div>
+
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium border border-blue-200">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+          <span data-i18n="hero.badge">KBTU • School of Information Technology and Engineering (SITE)</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900" data-i18n="hero.name">
+          Yernazar Sarsemkhan
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed" data-i18n="hero.bio">
+          Third-year Information Systems undergraduate at Kazakh-British Technical University (KBTU). Focused on Machine Learning, Data Science, and reliable backend &amp; full-stack software engineering.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-brand-600 transition-colors" data-i18n="hero.ctaProjects">
+            Explore Projects
+          </a>
+          <a href="https://github.com/Erna006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-slate-800 text-sm font-medium border border-slate-300 hover:border-slate-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            <span data-i18n="hero.ctaGithub">GitHub Profile</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Education -->
+    <section id="education" class="py-12 sm:py-16 space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900" data-i18n="edu.heading">Education</h2>
+        <p class="text-sm text-slate-500 mt-1" data-i18n="edu.subheading">Academic background in engineering and computer science</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- University Card -->
+        <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-50 text-brand-700" data-i18n="edu.kbtuPeriod">2024 — Present (3rd Year)</span>
+            <span class="text-xs text-slate-500" data-i18n="edu.kbtuLocation">Almaty, Kazakhstan</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900" data-i18n="edu.kbtuName">Kazakh-British Technical University (KBTU)</h3>
+          <p class="text-sm font-medium text-brand-700" data-i18n="edu.kbtuFaculty">School of Information Technology and Engineering (SITE) — Major: Information Systems</p>
+          <p class="text-sm text-slate-600 leading-relaxed pt-1" data-i18n="edu.kbtuDesc">
+            Pursuing a Bachelor's degree in Information Systems with core training in software architecture, relational databases, computer networks, data mining, and machine learning.
+          </p>
+        </article>
+
+        <!-- High School Card -->
+        <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-700" data-i18n="edu.schoolPeriod">Secondary Education</span>
+            <span class="text-xs text-slate-500" data-i18n="edu.schoolLocation">Almaty, Kazakhstan</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900" data-i18n="edu.schoolName">Specialized Lyceum No. 39 named after S. A. Khodzhikov</h3>
+          <p class="text-sm font-medium text-slate-700" data-i18n="edu.schoolTrack">High School Diploma</p>
+          <p class="text-sm text-slate-600 leading-relaxed pt-1" data-i18n="edu.schoolDesc">
+            Completed secondary education with strong analytical preparation in mathematics, physics, and foundational computer science prior to entering KBTU.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Completed Coursework -->
+    <section id="coursework" class="py-12 sm:py-16 space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900" data-i18n="courses.heading">Completed Subjects &amp; Core Skills</h2>
+        <p class="text-sm text-slate-500 mt-1" data-i18n="courses.subheading">Selected KBTU coursework and practical competencies</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900" data-i18n="courses.c1Title">Data Mining</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="courses.c1Desc">
+            Hierarchical and partition clustering, ANOVA statistical testing, decision trees, ensemble methods, and text mining / NLP pipelines in Python.
+          </p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900" data-i18n="courses.c2Title">Introduction to Machine Learning</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="courses.c2Desc">
+            Exploratory data analysis (EDA), feature engineering, supervised classification/regression, model evaluation metrics, and probability &amp; statistics.
+          </p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900" data-i18n="courses.c3Title">Web Development</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="courses.c3Desc">
+            Full-stack web engineering with Django REST Framework, JWT authentication, FastAPI, Angular (Signals, standalone components), TypeScript, and React.
+          </p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900" data-i18n="courses.c4Title">Database Systems</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="courses.c4Desc">
+            Relational schema design (ERD), PostgreSQL administration, ACID transactions, row-level locking, stored procedures, and audit triggers.
+          </p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900" data-i18n="courses.c5Title">Algorithms &amp; Data Structures</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="courses.c5Desc">
+            Implementation and asymptotic analysis in C++ covering graph traversal (BFS/DFS), string matching (KMP, rolling hash), and dynamic data structures.
+          </p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-semibold text-slate-900" data-i18n="courses.c6Title">Computer Networks</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="courses.c6Desc">
+            Enterprise network simulation in Cisco Packet Tracer: VLAN segmentation, STP, OSPF dynamic routing, NAT, ACLs, IPv6/SLAAC, and Zone-Based Firewalls.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Projects Portfolio -->
+    <section id="projects" class="py-12 sm:py-16 space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900" data-i18n="projects.heading">Projects &amp; Engineering Evidence</h2>
+        <p class="text-sm text-slate-500 mt-1" data-i18n="projects.subheading">Selected software engineering and data science work</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project 1 -->
+        <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-slate-900" data-i18n="projects.p1Title">Hotel Booking &amp; Payment System</h3>
+              <span class="text-xs font-mono text-slate-500">2026</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="projects.p1Desc">
+              Collaborative full-stack booking platform. Engineered backend booking and payment endpoints featuring UUID Idempotency-Key handling, PostgreSQL row locking (SELECT ... FOR UPDATE), automated tests, and payment modal UI.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Python</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">PostgreSQL</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">React</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Docker</span>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <a href="https://github.com/ZLUPPP/Hotel-booking-system" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700">
+              <span data-i18n="projects.viewRepo">View Repository on GitHub</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-slate-900" data-i18n="projects.p2Title">Full-Stack Web &amp; Movie Catalog</h3>
+              <span class="text-xs font-mono text-slate-500">2026</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="projects.p2Desc">
+              Full-stack web application suite built with Django REST Framework, PostgreSQL, JWT authentication, and Angular standalone components with Signals and TypeScript.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Django REST</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Angular</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">TypeScript</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">JWT</span>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <a href="https://github.com/Erna006/Web-Development" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700">
+              <span data-i18n="projects.viewRepo">View Repository on GitHub</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-slate-900" data-i18n="projects.p3Title">Competitor — Grappling Tournament MVP</h3>
+              <span class="text-xs font-mono text-slate-500">2025</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="projects.p3Desc">
+              Web platform prototype designed for organizing grappling tournaments, tracking athlete match brackets, and managing competitive statistics using FastAPI and Jinja2 templates.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">FastAPI</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Python</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Jinja2</span>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <a href="https://github.com/Erna006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-brand-600">
+              <span data-i18n="projects.viewProfile">View GitHub Profile</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-slate-900" data-i18n="projects.p4Title">Deterministic FSM Telegram Appointment Bot</h3>
+              <span class="text-xs font-mono text-slate-500">2026</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="projects.p4Desc">
+              Automated client appointment booking bot engineered around a deterministic Finite State Machine (FSM) in Python to guarantee predictable state transitions with zero LLM token overhead.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Python</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">FSM Architecture</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">Telegram Bot API</span>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <a href="https://github.com/Erna006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-brand-600">
+              <span data-i18n="projects.viewProfile">View GitHub Profile</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Extracurriculars & Future Plans -->
+    <section class="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Extracurriculars & Achievements -->
+      <div id="activities" class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900" data-i18n="act.heading">Extracurriculars &amp; Activities</h2>
+        <ul class="space-y-3 text-sm text-slate-600">
+          <li class="bg-white p-4 rounded-xl border border-slate-200">
+            <strong class="block text-slate-900 mb-1" data-i18n="act.a1Title">Armwrestling &amp; Maximal Strength Training</strong>
+            <span data-i18n="act.a1Desc">Dedicated training focused on tendon and ligament conditioning, static isometric holds, and full-body mobility.</span>
+          </li>
+          <li class="bg-white p-4 rounded-xl border border-slate-200">
+            <strong class="block text-slate-900 mb-1" data-i18n="act.a2Title">Huawei ICT Competition (2026–2027)</strong>
+            <span data-i18n="act.a2Desc">Registered participant in the 11th season (Middle East &amp; Central Asia region) across Computing, Network, and Cloud tracks.</span>
+          </li>
+          <li class="bg-white p-4 rounded-xl border border-slate-200">
+            <strong class="block text-slate-900 mb-1" data-i18n="act.a3Title">Student Entrepreneurship Initiative (ZhEr)</strong>
+            <span data-i18n="act.a3Desc">Co-founded a student travel initiative organizing local eco-tours to Kolsai, Kaindy, and Charyn Canyon, handling brand identity and digital operations.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Future Plans -->
+      <div id="plans" class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900" data-i18n="plans.heading">Future Study &amp; Career Plans</h2>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4 text-sm text-slate-600 leading-relaxed">
+          <p data-i18n="plans.p1">
+            My primary career focus is Machine Learning and Data Science engineering. Over the coming semesters at KBTU, I aim to deepen my expertise in statistical modeling, applied NLP, and production ML pipelines.
+          </p>
+          <p data-i18n="plans.p2">
+            In the short term, I am actively preparing for Junior Data Science / ML Engineer internships and competitive data science challenges on Kaggle while strengthening my backend engineering skills in Python and PostgreSQL.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Contact & Privacy Statement -->
+    <footer id="contact" class="py-12 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900" data-i18n="contact.heading">Contact &amp; Links</h2>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="contact.subheading">Open to internship opportunities, research collaboration, and engineering discussions.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="mailto:Sarsemkhan.yernazar@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition-colors">
+            <span data-i18n="contact.emailBtn">Email Me</span>
+          </a>
+          <a href="https://github.com/Erna006" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-slate-800 text-sm font-medium border border-slate-300 hover:border-slate-400 transition-colors">
+            <span>github.com/Erna006</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1">
+        <p class="font-semibold text-slate-800" data-i18n="privacy.title">Privacy &amp; Data Notice</p>
+        <p data-i18n="privacy.body">
+          This static personal portfolio does not collect, store, or transmit personal visitor data and uses zero tracking cookies. Your selected interface language is stored strictly locally in your browser via localStorage.
+        </p>
+      </div>
+
+      <p class="text-xs text-slate-400" data-i18n="footer.copyright">
+        &copy; 2026 Yernazar Sarsemkhan. Built for KBTU Software Engineering (TSIS #01).
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
